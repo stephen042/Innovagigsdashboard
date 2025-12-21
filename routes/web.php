@@ -8,7 +8,7 @@ Route::get('/', function () {
     return view('welcome');
 })->name('home');
 
-Route::view('dashboard', 'dashboard')
+Route::view('dashboard', 'users.dashboard')
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
@@ -30,3 +30,7 @@ Route::middleware(['auth'])->group(function () {
         )
         ->name('two-factor.show');
 });
+
+
+
+require __DIR__.'/admin.php';
