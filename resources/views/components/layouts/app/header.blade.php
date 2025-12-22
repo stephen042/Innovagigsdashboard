@@ -1,124 +1,112 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
-    <head>
-        @include('partials.head')
-    </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
-        <flux:header container class="border-b border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-            <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
-            <a href="{{ route('dashboard') }}" class="ms-2 me-5 flex items-center space-x-2 rtl:space-x-reverse lg:ms-0" wire:navigate>
-                <x-app-logo />
-            </a>
+<head>
+    @include('partials.head')
+</head>
 
-            <flux:navbar class="-mb-px max-lg:hidden">
-                <flux:navbar.item icon="layout-grid" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                    {{ __('Dashboard') }}
-                </flux:navbar.item>
-            </flux:navbar>
+<body class="min-h-screen bg-white dark:bg-zinc-800 antialiased">
+    <flux:header container class="bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
+        <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
-            <flux:spacer />
+        <flux:brand href="{{ route('dashboard') }}" logo="{{ asset('assets/logos/favicon.png') }}" name="{{ ENV('APP_NAME') }}" />
 
-            <flux:navbar class="me-1.5 space-x-0.5 rtl:space-x-reverse py-0!">
-                <flux:tooltip :content="__('Search')" position="bottom">
-                    <flux:navbar.item class="!h-10 [&>div>svg]:size-5" icon="magnifying-glass" href="#" :label="__('Search')" />
-                </flux:tooltip>
-                <flux:tooltip :content="__('Repository')" position="bottom">
-                    <flux:navbar.item
-                        class="h-10 max-lg:hidden [&>div>svg]:size-5"
-                        icon="folder-git-2"
-                        href="https://github.com/laravel/livewire-starter-kit"
-                        target="_blank"
-                        :label="__('Repository')"
-                    />
-                </flux:tooltip>
-                <flux:tooltip :content="__('Documentation')" position="bottom">
-                    <flux:navbar.item
-                        class="h-10 max-lg:hidden [&>div>svg]:size-5"
-                        icon="book-open-text"
-                        href="https://laravel.com/docs/starter-kits#livewire"
-                        target="_blank"
-                        label="Documentation"
-                    />
-                </flux:tooltip>
-            </flux:navbar>
+        <flux:navbar class="-mb-px max-lg:hidden">
+            <flux:navbar.item icon="home" href="{{ route('dashboard') }}" :current="request()->routeIs('dashboard')">
+                Home
+            </flux:navbar.item>
+            {{-- "HELP ?" // it contains all our socail links and FAQ --}}
+            <flux:navbar.item icon="inbox" href="#">Help ?</flux:navbar.item> 
+            <flux:navbar.item icon="document-text" href="{{ route('my-courses') }}" :current="request()->routeIs('my-courses')">My Courses</flux:navbar.item>
+            <flux:navbar.item icon="calendar" href="#">Transactions</flux:navbar.item>
 
-            <!-- Desktop User Menu -->
-            <flux:dropdown position="top" align="end">
-                <flux:profile
-                    class="cursor-pointer"
-                    :initials="auth()->user()->initials()"
-                />
+            <flux:separator vertical variant="subtle" class="my-2" />
 
-                <flux:menu>
-                    <flux:menu.radio.group>
-                        <div class="p-0 text-sm font-normal">
-                            <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                                <span class="relative flex h-8 w-8 shrink-0 overflow-hidden rounded-lg">
-                                    <span
-                                        class="flex h-full w-full items-center justify-center rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
-                                    >
-                                        {{ auth()->user()->initials() }}
-                                    </span>
-                                </span>
+            <flux:dropdown class="max-lg:hidden">
+                <flux:navbar.item icon:trailing="chevron-down">CAREERS</flux:navbar.item>
 
-                                <div class="grid flex-1 text-start text-sm leading-tight">
-                                    <span class="truncate font-semibold">{{ auth()->user()->name }}</span>
-                                    <span class="truncate text-xs">{{ auth()->user()->email }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </flux:menu.radio.group>
-
-                    <flux:menu.separator />
-
-                    <flux:menu.radio.group>
-                        <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>{{ __('Settings') }}</flux:menu.item>
-                    </flux:menu.radio.group>
-
-                    <flux:menu.separator />
-
-                    <form method="POST" action="{{ route('logout') }}" class="w-full">
-                        @csrf
-                        <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full" data-test="logout-button">
-                            {{ __('Log Out') }}
-                        </flux:menu.item>
-                    </form>
-                </flux:menu>
+                <flux:navmenu>
+                    <flux:navmenu.item href="#">Advance Web Development</flux:navmenu.item>
+                    <flux:navmenu.item href="#">Multi Platform App Development</flux:navmenu.item>
+                    <flux:navmenu.item href="#">SEO</flux:navmenu.item>
+                </flux:navmenu>
             </flux:dropdown>
-        </flux:header>
+        </flux:navbar>
 
-        <!-- Mobile Menu -->
-        <flux:sidebar stashable sticky class="lg:hidden border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-            <flux:sidebar.toggle class="lg:hidden" icon="x-mark" />
+        <flux:spacer />
 
-            <a href="{{ route('dashboard') }}" class="ms-1 flex items-center space-x-2 rtl:space-x-reverse" wire:navigate>
-                <x-app-logo />
-            </a>
+        <flux:navbar class="me-4">
+            {{--
+            <flux:navbar.item icon="magnifying-glass" href="#" label="Search" /> --}}
+            <flux:navbar.item class="max-lg:hidden" icon="cog-6-tooth" :href="route('profile.edit')" wire:navigate
+                label="Settings" :current="request()->routeIs('profile.edit')" />
+            {{--
+            <flux:navbar.item class="max-lg:hidden" icon="information-circle" href="#" label="Help" /> --}}
+        </flux:navbar>
 
-            <flux:navlist variant="outline">
-                <flux:navlist.group :heading="__('Platform')">
-                    <flux:navlist.item icon="layout-grid" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                    {{ __('Dashboard') }}
-                    </flux:navlist.item>
-                </flux:navlist.group>
-            </flux:navlist>
+        <flux:dropdown position="top" align="start">
+            <flux:profile avatar="https://fluxui.dev/img/demo/user.png" />
 
-            <flux:spacer />
+            <flux:menu>
+                <flux:menu.radio.group>
+                    <flux:menu.item icon="at-symbol" class="text-inherit">{{ auth()->user()->email }}</flux:menu.item>
+                    <flux:menu.item icon="user" class="">{{ auth()->user()->name }}</flux:menu.item>
+                </flux:menu.radio.group>
 
-            <flux:navlist variant="outline">
-                <flux:navlist.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
-                {{ __('Repository') }}
-                </flux:navlist.item>
+                <flux:menu.separator />
 
-                <flux:navlist.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
-                {{ __('Documentation') }}
-                </flux:navlist.item>
-            </flux:navlist>
-        </flux:sidebar>
+                <form method="POST" action="{{ route('logout') }}" class="w-full">
+                    @csrf
+                    <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full"
+                        data-test="logout-button">
+                        {{ __('Log Out') }}
+                    </flux:menu.item>
+                </form>
+            </flux:menu>
+        </flux:dropdown>
+    </flux:header>
 
-        {{ $slot }}
+    <flux:sidebar sticky collapsible="mobile"
+        class="lg:hidden bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-700">
+        <flux:sidebar.header>
+            <flux:sidebar.brand href="{{ route('dashboard') }}" logo="https://fluxui.dev/img/demo/logo.png"
+                logo:dark="https://fluxui.dev/img/demo/dark-mode-logo.png" name="{{ env('APP_NAME') }}" />
 
-        @fluxScripts
-    </body>
+            <flux:sidebar.collapse
+                class="in-data-flux-sidebar-on-desktop:not-in-data-flux-sidebar-collapsed-desktop:-mr-2" />
+        </flux:sidebar.header>
+
+        <flux:sidebar.nav>
+            <flux:sidebar.item icon="home" href="{{ route('dashboard') }}" :current="request()->routeIs('dashboard')">
+                Home</flux:sidebar.item>
+            <flux:sidebar.item icon="inbox" badge="12" href="#">Inbox</flux:sidebar.item>
+            <flux:sidebar.item icon="document-text" href="#">Documents</flux:sidebar.item>
+            <flux:sidebar.item icon="calendar" href="#">Calendar</flux:sidebar.item>
+
+            <flux:sidebar.group expandable heading="Favorites" class="grid">
+                <flux:sidebar.item href="#">Advance Web Development</flux:sidebar.item>
+                <flux:sidebar.item href="#">Multi Platform App Development</flux:sidebar.item>
+                <flux:sidebar.item href="#">SEO</flux:sidebar.item>
+            </flux:sidebar.group>
+        </flux:sidebar.nav>
+
+        <flux:sidebar.spacer />
+
+        <flux:sidebar.nav>
+            <flux:sidebar.item icon="cog-6-tooth" :href="route('profile.edit')" wire:navigate
+                :current="request()->routeIs('profile.edit')">Settings
+            </flux:sidebar.item>
+            <flux:sidebar.item icon="information-circle" href="mailto:1lM4b@example.com">Help</flux:sidebar.item>
+        </flux:sidebar.nav>
+    </flux:sidebar>
+
+
+    {{ $slot }}
+
+
+
+    @fluxScripts
+    @include('partials.script')
+</body>
+
 </html>

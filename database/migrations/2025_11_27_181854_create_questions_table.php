@@ -15,10 +15,8 @@ return new class extends Migration
             $table->id();
             $table->foreignId('quiz_id')->constrained()->cascadeOnDelete();
             $table->text('text');
-            $table->string('type')->default('mcq'); // mcq|text
-            $table->integer('points')->default(1);
+            $table->unsignedTinyInteger('points')->default(1);
             $table->integer('order')->default(0);
-            $table->json('meta')->nullable();
             $table->timestamps();
         });
     }

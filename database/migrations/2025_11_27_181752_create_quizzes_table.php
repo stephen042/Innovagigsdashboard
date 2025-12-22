@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('lesson_id')->constrained()->cascadeOnDelete();
             $table->string('title')->nullable();
-            $table->unsignedTinyInteger('passing_score')->default(70); // percent
+            $table->unsignedTinyInteger('passing_score')->default(70);
             $table->unsignedSmallInteger('time_limit_seconds')->nullable();
             $table->unsignedTinyInteger('attempts_allowed')->nullable();
             $table->json('meta')->nullable();

@@ -15,14 +15,15 @@ return new class extends Migration
             $table->id();
             $table->foreignId('module_id')->constrained()->cascadeOnDelete();
             $table->string('title');
-            $table->string('slug')->index();
-            $table->text('content')->nullable(); // could be markdown or HTML
-            $table->string('content_type')->default('text'); // text|video|pdf
-            $table->json('attachments')->nullable(); // urls or storage references
+            $table->string('slug');
+            $table->text('content')->nullable();
+            $table->enum('content_type', ['video', 'text', 'audio', 'file', 'live']);
+            $table->json('attachments')->nullable();
             $table->integer('order')->default(0);
-            $table->integer('duration_seconds')->nullable();
+            $table->unsignedInteger('duration_seconds')->nullable();
             $table->boolean('published')->default(true);
             $table->timestamps();
+            $table->unique(['module_id', 'slug']);
         });
     }
 

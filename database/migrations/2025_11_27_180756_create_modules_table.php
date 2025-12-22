@@ -11,12 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-         Schema::create('modules', function (Blueprint $table) {
+        Schema::create('modules', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('slug')->index();
+            $table->foreignId('course_id')->constrained()->cascadeOnDelete();
+            $table->string('title');
+            $table->string('slug')->unique();
             $table->text('description')->nullable();
-            $table->json('meta')->nullable();
+            $table->integer('order')->default(0);
+            $table->boolean('published')->default(true);
             $table->timestamps();
         });
     }

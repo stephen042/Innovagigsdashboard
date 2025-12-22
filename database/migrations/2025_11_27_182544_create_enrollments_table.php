@@ -13,16 +13,30 @@ return new class extends Migration
     {
         Schema::create('enrollments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('course_id')->constrained()->cascadeOnDelete();
+
+            $table->foreignId('user_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
+            $table->foreignId('course_id')
+                ->constrained()
+                ->cascadeOnDelete();
+
             $table->timestamp('purchased_at')->nullable();
-            $table->timestamp('expires_at')->nullable(); // use purchased_at + 1 year by application logic
+            $table->timestamp('expires_at')->nullable();
+
             $table->decimal('price_paid', 10, 2)->default(0.00);
+
             $table->boolean('active')->default(true);
             $table->timestamp('unenrolled_at')->nullable();
+
+            // Cached progress for fast dashboards
             $table->unsignedTinyInteger('progress_percent')->default(0);
+
             $table->timestamps();
-            $table->unique(['user_id','course_id']);
+
+            // One purchase per user per course version
+            $table->unique(['user_id', 'course_id']);
         });
     }
 

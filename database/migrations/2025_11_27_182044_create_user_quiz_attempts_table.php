@@ -15,14 +15,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('quiz_id')->constrained()->cascadeOnDelete();
-            $table->unsignedInteger('attempt_number')->default(1);
-            $table->decimal('score', 5, 2)->nullable(); // percent
-            $table->boolean('passed')->nullable();
-            $table->timestamp('started_at')->nullable();
-            $table->timestamp('finished_at')->nullable();
-            $table->json('meta')->nullable();
+            $table->unsignedTinyInteger('score');
+            $table->boolean('passed');
+            $table->timestamp('completed_at')->nullable();
             $table->timestamps();
-            $table->index(['user_id', 'quiz_id']);
         });
     }
 

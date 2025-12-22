@@ -13,10 +13,20 @@ return new class extends Migration
     {
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
+
             $table->string('name');
             $table->string('slug')->unique();
+
             $table->text('description')->nullable();
-            $table->decimal('price', 10, 2)->default(0);
+            $table->decimal('price', 10, 2)->default(0.00);
+
+            // Versioning
+            $table->string('version')->default('1.0');
+            $table->foreignId('parent_course_id')
+                ->nullable()
+                ->constrained('courses')
+                ->nullOnDelete();
+
             $table->boolean('published')->default(false);
             $table->json('meta')->nullable();
             $table->timestamps();

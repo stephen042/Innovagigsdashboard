@@ -13,6 +13,9 @@ Route::view('dashboard', 'users.dashboard')
     ->name('dashboard');
 
 Route::middleware(['auth'])->group(function () {
+    Route::view('my-courses', 'users.courses.show')->name('my-courses');
+    Route::view('my-course/{slug}', 'users.courses.course')->name('my-course');
+    Route::view('lessons/{slug}', 'users.courses.lessons')->name('lessons');
     Route::redirect('settings', 'settings/profile');
 
     Volt::route('settings/profile', 'settings.profile')->name('profile.edit');
