@@ -77,98 +77,10 @@
         }
     </style>
 
-    @php
-    $course = (object) [
-    'id' => 1,
-    'slug' => 'introduction-to-web-development',
-    'title' => 'Introduction to Web Development',
-    'description' => 'Learn the basics of web development including HTML, CSS, and JavaScript.',
-    'category' => 'Web Development',
-    'creator' => 'John Doe'
-    ];
-    @endphp
-
     {{-- COURSE DETAILS --}}
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mt-8">
 
-        <!-- Main Learning Area -->
-        <div class="lg:col-span-3">
-
-            <div class="lesson-panel border border-gray-200 dark:border-zinc-700">
-                {{-- HERO --}}
-                <div class="course-hero">
-                    <img src="https://picsum.photos/600/400?random=3" alt="{{ $course->title }}">
-                    <div class="course-hero-overlay">
-                        <h1 class="text-white">
-                            {{ $course->title }}
-                        </h1>
-                    </div>
-                </div>
-                <hr style="margin: 20px">
-                <div class="p-6 md:p-8">
-                    <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-4 pb-2 border-b-4 border-blue-500">Pro Tip</h2>
-                    <div class="h-1 w-16 bg-blue-500 rounded mb-6"></div>
-                    
-                    <div class="space-y-4 text-gray-700 dark:text-gray-300 mb-8">
-                        <p class="leading-relaxed text-lg">
-                            Welcome to {{ $course->title }}! This comprehensive course is designed to help you master the fundamentals of web development from scratch.
-                        </p>
-                        
-                        <p class="leading-relaxed text-lg">
-                            Whether you're a complete beginner or looking to refresh your skills, this course provides everything you need to build real, functional websites. Don't worry if concepts feel challenging at first, feel free to go through the course as many times as you need. Our beginner-friendly approach is designed for you to learn at your own pace and revisit lessons anytime!
-                        </p>
-                        
-                        <ol class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-4 my-6 rounded list-decimal list-inside space-y-2">
-                            <li class="font-semibold text-blue-900 dark:text-blue-300">
-                                Important: Take your time with each module. This is a marathon, not a sprint.
-                            </li>
-                            <li class="text-sm text-blue-800 dark:text-blue-200">
-                                Complete all lessons and practice the exercises to get the most value from this course.
-                            </li>
-                        </ol>
-                    </div>
-
-                    <div class="lesson-nav pt-6 ">
-                        <a href="{{ route('lessons', [$course->slug]) }}"
-                            class="inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition-colors duration-200">
-                            Start Learning →
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- Table of Contents -->
-        <div class="lg:col-span-1">
-            <div class="toc-panel border border-gray-200 dark:border-zinc-700">
-                <h3 class="text-gray-900 dark:text-white">Course Modules</h3>
-
-                <ul id="toc">
-                    <li data-index="0" class="active">Overview</li>
-                    <li data-index="1">HTML Basics</li>
-                    <li data-index="2">CSS Styling</li>
-                    <li data-index="3">JavaScript Fundamentals</li>
-                    <li data-index="4">Build Your First Website</li>
-                </ul>
-            </div>
-        </div>
-
+        <livewire:users.courses.course-details :slug="$slug" />
     </div>
-    {{--
-    [ FIXED TOP BAR ]
-    ← Previous | Course Title | Module Title | Next →
-
-    [ VIDEO PLAYER ]
-
-    [ MODULE CONTENT ]
-    - Explanation text
-    - Copyable code blocks
-    - Notes
-
-    [ OPTIONAL ]
-    - Progress indicator
-    - Mark complete . --}}
 
 </x-layouts.app>

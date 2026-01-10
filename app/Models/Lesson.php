@@ -10,7 +10,20 @@ class Lesson extends Model
     use HasFactory;
 
     protected $fillable = [
-        'module_id', 'title', 'slug', 'content', 'content_type', 'attachments', 'order', 'duration_seconds', 'published'
+        'module_id',
+        'title',
+        'slug',
+        'content',
+        'content_type',
+        'attachments',
+        'order',
+        'duration_seconds',
+        'published'
+    ];
+
+    protected $casts = [
+        'content' => 'array',
+        'attachments' => 'array',
     ];
 
     // Relations
@@ -19,8 +32,12 @@ class Lesson extends Model
         return $this->belongsTo(Module::class);
     }
 
-    public function quizzes()
+    // public function quizzes()
+    // {
+    //     return $this->hasMany(Quiz::class);
+    // }
+    public function quiz()
     {
-        return $this->hasMany(Quiz::class);
+        return $this->hasOne(Quiz::class);
     }
 }

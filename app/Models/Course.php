@@ -33,4 +33,9 @@ class Course extends Model
     {
         return $this->hasMany(Course::class, 'parent_course_id');
     }
+
+    public function lessons()
+    {
+        return $this->hasManyThrough(Lesson::class, Module::class);
+    }
 }

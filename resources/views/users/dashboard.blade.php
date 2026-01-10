@@ -153,7 +153,7 @@
             }
         }
     </style>
-    <flux:heading size="xl" level="1">Good afternoon, Olivia</flux:heading>
+    <flux:heading size="xl" level="1">Good afternoon, {{ auth()->user()->name }}</flux:heading>
 
     <flux:text id="quoteBox" class="mb-6 mt-4 text-base" style="opacity:1; transition:opacity 1s ease;">
         “Code is like humor. When you have to explain it, it’s bad.” — Cory House
@@ -161,73 +161,14 @@
 
     <flux:separator variant="subtle" />
 
-    {{-- BarChart to show user progress on courses --}}
-    <div class="px-2 mt-4 rounded-xl shadow-md">
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">
-            Course Progress
-        </h3>
+    <livewire:users.dashboard.course-progress />
+    <livewire:users.dashboard.my-courses />
 
-        <div class="relative" style="height: 280px">
-            <canvas id="courseProgressChart"></canvas>
-        </div>
-    </div>
 
-    {{-- Enrolled Courses Cards Note: make the filter from db last 10 or 8 --}}
-    <div class="px-2 rounded-xl shadow-md mt-5">
-        <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100">
-            My Courses
-        </h3>
-        <div class="courses-grid">
-            <!-- Card 1 -->
-            <div class="course-card shadow-lg border border-gray-200 dark:border-zinc-700">
-                <span class="badge blue">In Progress</span>
-                <h3 class="">Laravel for Beginners</h3>
-                <p>Learn routing, controllers, Blade templates, and database basics.</p>
-                <div class="progress-wrapper">
-                    <div class="progress-bar" style="width:72%; background-color:#2563eb;"></div>
-                </div>
-                <button class="btn blue">Continue Course</button>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="course-card shadow-lg border border-gray-200 dark:border-zinc-700">
-                <span class="badge green">Completed</span>
-                <h3>JavaScript Essentials</h3>
-                <p>Variables, functions, DOM manipulation, and async fundamentals.</p>
-                <div class="progress-wrapper">
-                    <div class="progress-bar" style="width:100%; background-color:#16a34a;"></div>
-                </div>
-                <button class="btn green">View Certificate</button>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="course-card shadow-lg border border-gray-200 dark:border-zinc-700">
-                <span class="badge yellow">Ongoing</span>
-                <h3>UI/UX Design Basics</h3>
-                <p>Wireframing, usability principles, and modern design systems.</p>
-                <div class="progress-wrapper">
-                    <div class="progress-bar" style="width:45%; background-color:#facc15;"></div>
-                </div>
-                <button class="btn yellow">Resume Learning</button>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="course-card shadow-lg border border-gray-200 dark:border-zinc-700">
-                <span class="badge red">Just Started</span>
-                <h3>DevOps Fundamentals</h3>
-                <p>CI/CD, Docker basics, deployment workflows, and cloud intro.</p>
-                <div class="progress-wrapper">
-                    <div class="progress-bar" style="width:15%; background-color:#dc2626;"></div>
-                </div>
-                <button class="btn red">Start Course</button>
-            </div>
-
-        </div>
-    </div>
 
 
     {{-- script --}}
-    <script>
+    {{-- <script>
         const courseProgressData = [
             { course: "JavaScript", progress: 85 },
             { course: "PHP & Laravel", progress: 70 },
@@ -290,6 +231,6 @@
             }
             });
         });
-    </script>
+    </script> --}}
 
 </x-layouts.app>

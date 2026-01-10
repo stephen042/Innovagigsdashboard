@@ -16,8 +16,10 @@ return new class extends Migration
             $table->foreignId('module_id')->constrained()->cascadeOnDelete();
             $table->string('title');
             $table->string('slug');
-            $table->text('content')->nullable();
+            $table->json('content')->nullable();
             $table->enum('content_type', ['video', 'text', 'audio', 'file', 'live']);
+            $table->enum('video_type', ['youtube', 'vimeo', 'file'])->nullable();
+            $table->text('video_source')->nullable(); // store full iframe code or file URL
             $table->json('attachments')->nullable();
             $table->integer('order')->default(0);
             $table->unsignedInteger('duration_seconds')->nullable();
