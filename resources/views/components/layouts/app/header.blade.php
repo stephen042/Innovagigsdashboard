@@ -118,6 +118,28 @@
     {{ $slot }}
 
 
+    <script src="{{ asset('assets/highlight/highlight.min.js') }}"></script>
+
+    <!-- Load languages you need -->
+    <script src="{{ asset('assets/highlight/languages/php.min.js') }}"></script>
+    <script src="{{ asset('assets/highlight/languages/javascript.min.js') }}"></script>
+    <script src="{{ asset('assets/highlight/languages/css.min.js') }}"></script>
+    <script src="{{ asset('assets/highlight/languages/xml.min.js') }}"></script>
+    <script>
+        function highlightAll() {
+        if (typeof hljs === 'undefined') return;
+
+        document.querySelectorAll('pre code').forEach((el) => {
+            hljs.highlightElement(el);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', highlightAll);
+    document.addEventListener('livewire:load', highlightAll);
+    document.addEventListener('livewire:navigated', highlightAll);
+    </script>
+
+
 
     @fluxScripts
     @include('partials.script')
