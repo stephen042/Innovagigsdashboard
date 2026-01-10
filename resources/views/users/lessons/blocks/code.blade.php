@@ -48,7 +48,7 @@
     </button>
 
     <pre class="code-block language-{{ $data['language'] ?? 'plaintext' }}">
-        <code class="language-{{ $data['language'] ?? 'plaintext' }}">{{ trim($data['code']) }}</code>
+<code class="language-{{ $data['language'] ?? 'plaintext' }}">{{ trim($data['code']) }}</code>
     </pre>
 </div>
 
