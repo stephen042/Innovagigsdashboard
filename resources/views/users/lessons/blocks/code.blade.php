@@ -1,36 +1,3 @@
-{{-- <div class="code-wrapper" style="position:relative;">
-    <button onclick="copyCode(this)" data-code="{{ base64_encode($data['code']) }}" class="copy-btn"
-        title="Copy to clipboard">
-        <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <svg class="success-icon hidden" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
-            fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        <span class="copy-text px-1">copy</span>
-    </button>
-    <pre style="
-    background:#0f172a;
-    color:#e5e7eb;
-    padding:16px;
-    border-radius:12px;
-    overflow-x:auto;
-    font-size:14px;
-">
-<code class="code-block">{{ $data['code'] }}</code>
-</pre>
-</div> --}}
-
-{{--
-<pre class="code-block language-{{ $data['language'] ?? 'plaintext' }}">
-<code class="language-{{ $data['language'] ?? 'plaintext' }}">
-{{ trim($data['code']) }}
-</code>
-</pre> --}}
-
 <div class="code-wrapper" style="position:relative;">
     <textarea class="hidden-code-storage" style="display:none;">{{ $data['code'] }}</textarea>
 
@@ -48,7 +15,7 @@
     </button>
 
     <pre class="code-block language-{{ $data['language'] ?? 'plaintext' }}">
-<code class="language-{{ $data['language'] ?? 'plaintext' }}">{{ trim($data['code']) }}</code>
+<code class="language-{{ $data['language'] ?? 'plaintext' }}" style="border-radius:12px;overflow-x:auto;">{{ trim($data['code']) }}</code>
     </pre>
 </div>
 

@@ -10,7 +10,7 @@ class UserQuizAttempt extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'quiz_id', 'score', 'passed', 'completed_at'
+        'user_id', 'quiz_id', 'attempt_number', 'score', 'passed', 'completed_at'
     ];
 
     public function user()

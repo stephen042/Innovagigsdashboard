@@ -1,5 +1,5 @@
 <div class="">
-    
+
     <style>
         .nav-bar {
             padding: 12px 16px;
@@ -127,7 +127,7 @@
                 @if($lesson->video_type === 'youtube' || $lesson->video_type === 'vimeo')
                 {!! $lesson->video_source !!} {{-- Full iframe --}}
                 @elseif($lesson->video_type === 'file')
-                <video controls preload="metadata">
+                <video playsinline controls preload="metadata">
                     <source src="{{ $lesson->video_source }}" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
@@ -225,6 +225,19 @@
                 <p class="text-sm opacity-70">
                     Passing score: {{ $quiz->passing_score }}%
                 </p>
+                <br>
+                @if($quizAlreadyPassed)
+                <p class="text-green-600 font-medium">
+                    ✔ You already passed this quiz
+                </p>
+                @endif
+
+                {{-- @if($quizSubmitted) --}}
+                <p class="text-sm opacity-70">
+                    Attempts  - {{ $attemptNumber - 1 }}
+                </p>
+                {{-- @endif --}}
+                <hr style="margin: 20px">
             </div>
 
             @foreach($quiz->questions as $question)
@@ -252,7 +265,7 @@
                     Score: {{ $quizScore }}%
                 </p>
 
-                @if($quizPassed)
+                @if($quizAlreadyPassed)
                 <p class="font-medium text-green-600">
                     ✔ Quiz passed — you may continue
                 </p>

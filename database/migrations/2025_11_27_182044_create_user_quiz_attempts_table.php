@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('quiz_id')->constrained()->cascadeOnDelete();
+            $table->unsignedInteger('attempt_number');
             $table->unsignedTinyInteger('score');
             $table->boolean('passed');
             $table->timestamp('completed_at')->nullable();

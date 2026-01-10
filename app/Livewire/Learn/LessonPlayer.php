@@ -4,10 +4,14 @@ namespace App\Livewire\Learn;
 
 use App\Models\Quiz;
 use App\Models\User;
+use App\Models\Answer;
 use App\Models\Course;
 use App\Models\Lesson;
 use Livewire\Component;
+use App\Models\UserAnswer;
+use App\Models\UserProgress;
 use App\Models\LessonProgress;
+use App\Models\UserQuizAttempt;
 use Illuminate\Support\Facades\Auth;
 
 
@@ -18,6 +22,12 @@ class LessonPlayer extends Component
 
     public $previousLesson;
     public $nextLesson;
+
+    public int $attemptNumber = 1;
+    public bool $quizAlreadyPassed = false;
+    public array $questionResults = []; // [question_id => true|false]
+
+
 
     public $modules;
     public array $completedLessonIds = [];
@@ -109,6 +119,24 @@ class LessonPlayer extends Component
         $this->quiz = $this->lesson->quiz()
             ->with('questions.answers')
             ->first();
+
+        if (!$this->quiz) return;
+
+        $lastAttempt = UserQuizAttempt::where('user_id', Auth::id())
+            ->where('quiz_id', $this->quiz->id)
+            ->latest()
+            ->first();
+
+        if ($lastAttempt) {
+            $this->attemptNumber = $lastAttempt->attempt_number + 1;
+
+            if ($lastAttempt->passed) {
+                $this->quizPassed = true;
+                $this->quizScore = $lastAttempt->score;
+                $this->quizSubmitted = true;
+                $this->quizAlreadyPassed = true;
+            }
+        }
     }
 
     public function submitQuiz()
@@ -134,23 +162,47 @@ class LessonPlayer extends Component
         $this->quizScore = (int) round(($earnedPoints / max($totalPoints, 1)) * 100);
         $this->quizPassed = $this->quizScore >= $this->quiz->passing_score;
         $this->quizSubmitted = true;
+
+        $attempt = UserQuizAttempt::create([
+            'user_id'        => Auth::id(),
+            'quiz_id'        => $this->quiz->id,
+            'attempt_number' => $this->attemptNumber,
+            'score'          => $this->quizScore,
+            'passed'         => $this->quizPassed,
+            'completed_at'   => now(),
+        ]);
+
+        // Save answers (you already planned this — good)
+        foreach ($this->responses as $questionId => $answerId) {
+            $answer = Answer::find($answerId);
+
+            UserAnswer::create([
+                'user_quiz_attempt_id' => $attempt->id,
+                'question_id'          => $questionId,
+                'answer_id'            => $answerId,
+                'is_correct'           => $answer?->is_correct,
+                'points_earned'        => $answer?->is_correct ? 1 : 0,
+            ]);
+        }
     }
+
 
     public function markCompleted()
     {
-        // 🔒 Guard: quiz must be passed if it exists
         if ($this->quiz && !$this->quizPassed) {
             return;
         }
 
-        LessonProgress::updateOrCreate(
+        UserProgress::updateOrCreate(
             [
                 'user_id'   => Auth::id(),
                 'lesson_id' => $this->lesson->id,
+                'type'      => 'lesson',
             ],
             [
-                'completed'    => true,
-                'completed_at' => now(),
+                'status'          => 'completed',
+                'percent'         => 100,
+                'last_opened_at'  => now(),
             ]
         );
 
@@ -162,10 +214,11 @@ class LessonPlayer extends Component
 
     public function resetQuiz()
     {
+        $this->responses = [];
         $this->quizSubmitted = false;
         $this->quizPassed = false;
         $this->quizScore = 0;
-        $this->responses = []; // Clear the selected answers
+        $this->attemptNumber++;
 
         // Re-load the quiz data
         $this->loadQuiz();

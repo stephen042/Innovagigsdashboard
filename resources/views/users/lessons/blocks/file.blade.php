@@ -7,8 +7,8 @@
 
     @foreach($data as $block)
 
-        {{-- ================= IMAGES ================= --}}
-        @if($block['type'] === 'images')
+    {{-- ================= IMAGES ================= --}}
+    @if($block['type'] === 'images')
         <style>
             .image-strip {
                 display: flex;
@@ -56,7 +56,7 @@
             <div class="image-strip">
                 @foreach($block['files'] as $file)
                 <div class="lesson-image-item">
-                    <img src="{{ $file['url'] }}" alt="{{ $file['name'] ?? '' }}">
+                    <img loading="lazy" decoding="async" src="{{ $file['url'] }}" alt="{{ $file['name'] ?? '' }}">
                 </div>
                 @endforeach
             </div>
@@ -69,27 +69,27 @@
             </button>
 
         </div>
-        @endif
+    @endif
 
 
-        {{-- ================= LINKS ================= --}}
-        @if($block['type'] === 'links')
-        <div class="flex flex-col gap-3">
-            @foreach($block['items'] as $link)
-            <a href="{{ $link['url'] }}" target="_blank"
-               class="flex items-center justify-between px-5 py-4 rounded-xl border-gray-200 dark:border-gray-800 hover:shadow-md transition-all no-underline">
+    {{-- ================= LINKS ================= --}}
+    @if($block['type'] === 'links')
+    <div class="flex flex-col gap-3">
+        @foreach($block['items'] as $link)
+        <a href="{{ $link['url'] }}" target="_blank"
+            class="flex items-center justify-between px-5 py-4 rounded-xl border-gray-200 dark:border-gray-800 hover:shadow-md transition-all no-underline">
 
-                <div class="flex items-center gap-3">
-                    <span>🔗</span>
-                    <span class="font-medium">
-                        {{ $link['name'] ?? 'Visit link' }}
-                    </span>
-                </div>
-                →
-            </a>
-            @endforeach
-        </div>
-        @endif
+            <div class="flex items-center gap-3">
+                <span>🔗</span>
+                <span class="font-medium">
+                    {{ $link['name'] ?? 'Visit link' }}
+                </span>
+            </div>
+            →
+        </a>
+        @endforeach
+    </div>
+    @endif
 
     @endforeach
 
