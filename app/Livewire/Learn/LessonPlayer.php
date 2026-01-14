@@ -8,6 +8,7 @@ use App\Models\Answer;
 use App\Models\Course;
 use App\Models\Lesson;
 use Livewire\Component;
+use App\Models\Enrollment;
 use App\Models\UserAnswer;
 use App\Models\UserProgress;
 use App\Models\LessonProgress;
@@ -25,7 +26,8 @@ class LessonPlayer extends Component
 
     public int $attemptNumber = 1;
     public bool $quizAlreadyPassed = false;
-    public array $questionResults = []; // [question_id => true|false]
+    public array $answerResults = []; // [question_id => true|false]
+    public bool $showCorrectAnswers = false;
 
 
 
@@ -122,20 +124,24 @@ class LessonPlayer extends Component
 
         if (!$this->quiz) return;
 
-        $lastAttempt = UserQuizAttempt::where('user_id', Auth::id())
+        $attempts = UserQuizAttempt::where('user_id', Auth::id())
             ->where('quiz_id', $this->quiz->id)
-            ->latest()
-            ->first();
+            ->orderByDesc('attempt_number')
+            ->get();
 
-        if ($lastAttempt) {
-            $this->attemptNumber = $lastAttempt->attempt_number + 1;
+        $lastAttempt = $attempts->first();
 
-            if ($lastAttempt->passed) {
-                $this->quizPassed = true;
-                $this->quizScore = $lastAttempt->score;
-                $this->quizSubmitted = true;
-                $this->quizAlreadyPassed = true;
-            }
+        $this->attemptNumber = $attempts->count() + 1;
+
+        // ✅ After 3 failed attempts → reveal answers
+        $failedAttempts = $attempts->where('passed', false)->count();
+        $this->showCorrectAnswers = $failedAttempts >= 3;
+
+        if ($lastAttempt && $lastAttempt->passed) {
+            $this->quizPassed = true;
+            $this->quizScore = $lastAttempt->score;
+            $this->quizSubmitted = true;
+            $this->quizAlreadyPassed = true;
         }
     }
 
@@ -152,9 +158,8 @@ class LessonPlayer extends Component
             $answerId = $this->responses[$question->id] ?? null;
             if (!$answerId) continue;
 
-            $answer = $question->answers->firstWhere('id', $answerId);
-
-            if ($answer && $answer->is_correct) {
+            $answer = $question->answers->firstWhere('id', (int) $answerId);
+            if ($answer?->is_correct) {
                 $earnedPoints += $question->points;
             }
         }
@@ -172,31 +177,47 @@ class LessonPlayer extends Component
             'completed_at'   => now(),
         ]);
 
-        // Save answers (you already planned this — good)
-        foreach ($this->responses as $questionId => $answerId) {
-            $answer = Answer::find($answerId);
+        // ✅ CRITICAL FIX
+        if ($this->quizPassed) {
+            $this->quizAlreadyPassed = true;
+            $this->showCorrectAnswers = false;
+            $this->markCompleted();
+        } else {
+            $failedAttempts = UserQuizAttempt::where('user_id', Auth::id())
+                ->where('quiz_id', $this->quiz->id)
+                ->where('passed', false)
+                ->count();
 
-            UserAnswer::create([
-                'user_quiz_attempt_id' => $attempt->id,
-                'question_id'          => $questionId,
-                'answer_id'            => $answerId,
-                'is_correct'           => $answer?->is_correct,
-                'points_earned'        => $answer?->is_correct ? 1 : 0,
-            ]);
+            $this->showCorrectAnswers = $failedAttempts >= 3;
         }
     }
 
 
     public function markCompleted()
     {
-        if ($this->quiz && !$this->quizPassed) {
-            return;
-        }
+        $userId   = Auth::id();
+        $courseId = $this->course->id;
+        $lessonId = $this->lesson->id;
 
+        // Mark lesson as completed (idempotent)
+        LessonProgress::updateOrCreate(
+            [
+                'user_id'   => $userId,
+                'lesson_id' => $lessonId,
+            ],
+            [
+                'completed'       => true,
+                'completed_at'    => now(),
+                'last_opened_at'  => now(),
+            ]
+        );
+
+        // 2️⃣ Update UserProgress (lesson-level)
         UserProgress::updateOrCreate(
             [
-                'user_id'   => Auth::id(),
-                'lesson_id' => $this->lesson->id,
+                'user_id'   => $userId,
+                'course_id' => $courseId,
+                'lesson_id' => $lessonId,
                 'type'      => 'lesson',
             ],
             [
@@ -206,10 +227,40 @@ class LessonPlayer extends Component
             ]
         );
 
-        return redirect()->route(
-            'learn.lesson',
-            [$this->course->slug, $this->nextLesson?->slug ?? $this->lesson->slug]
-        );
+        //  Calculate course progress accurately
+        $totalLessons = $this->course
+            ->lessons()
+            ->where('lessons.published', true)
+            ->where('modules.published', true)
+            ->count();
+
+
+        $completedLessons = UserProgress::where('user_id', $userId)
+            ->where('course_id', $courseId)
+            ->where('type', 'lesson')
+            ->where('status', 'completed')
+            ->distinct('lesson_id')
+            ->count('lesson_id');
+
+        $progressPercent = $totalLessons > 0
+            ? (int) round(($completedLessons / $totalLessons) * 100)
+            : 0;
+
+        //  Update enrollment cached progress
+        Enrollment::where('user_id', $userId)
+            ->where('course_id', $courseId)
+            ->update([
+                'progress_percent' => $progressPercent,
+            ]);
+
+        // Redirect to next lesson
+        // return redirect()->route(
+        //     'learn.lesson',
+        //     [
+        //         $this->course->slug,
+        //         $this->nextLesson?->slug ?? $this->lesson->slug,
+        //     ]
+        // );
     }
 
     public function resetQuiz()

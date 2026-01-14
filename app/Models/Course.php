@@ -10,7 +10,18 @@ class Course extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name', 'slug', 'description', 'price', 'version', 'parent_course_id', 'published', 'meta'
+        'name',
+        'slug',
+        'description',
+        'price',
+        'version',
+        'parent_course_id',
+        'published',
+        'meta'
+    ];
+
+    protected $casts = [
+        'meta' => 'array',
     ];
 
     // Relations

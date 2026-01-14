@@ -35,8 +35,8 @@ return new class extends Migration
 
             $table->timestamps();
 
-            // One purchase per user per course version
-            $table->unique(['user_id', 'course_id']);
+            // Ensure one enrollment per user per course
+            $table->unique(['user_id', 'course_id'], 'user_course_unique');
         });
     }
 

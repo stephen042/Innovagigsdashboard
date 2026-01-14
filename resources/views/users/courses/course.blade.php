@@ -1,4 +1,4 @@
-<x-layouts.app :title="__('Web Development Course')"> {{-- make the title come from db course title --}}
+<x-layouts.app :title="__($slug)"> {{-- make the title come from db course title --}}
     <style>
         /* HERO */
         .course-hero {

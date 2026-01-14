@@ -218,42 +218,107 @@
         <h2 class="text-2xl font-semibold mt-5 dark:text-white"> Lesson Quiz</h2>
         <div class="quiz-container border rounded-xl p-6 space-y-6">
 
-            <div>
-                <h2 class="text-xl font-semibold">
-                    Quiz: {{ $quiz->title }}
-                </h2>
-                <p class="text-sm opacity-70">
-                    Passing score: {{ $quiz->passing_score }}%
-                </p>
-                <br>
-                @if($quizAlreadyPassed)
-                <p class="text-green-600 font-medium">
-                    ✔ You already passed this quiz
-                </p>
-                @endif
+            <div class="rounded-2xl "
+                style="position: relative; padding: 24px; background: rgba(255,255,255,0.02); backdrop-filter: blur(8px); margin-bottom: 30px;">
 
-                {{-- @if($quizSubmitted) --}}
-                <p class="text-sm opacity-70">
-                    Attempts  - {{ $attemptNumber - 1 }}
-                </p>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    {{-- Left Side: Titles --}}
+                    <div>
+                        <h2 class="text-2xl font-bold tracking-tight dark:text-white"
+                            style="margin: 0; line-height: 1.2;">
+                            Quiz: {{ $quiz->title }}
+                        </h2>
+                        <div class=" items-center gap-x-4 gap-y-1 mt-2">
+                            <p class="text-sm font-medium dark:text-gray-400" style="margin: 0; opacity: 0.8;">
+                                <span style="color: #3b82f6;">●</span> Passing Score: <span class="dark:text-white">{{
+                                    $quiz->passing_score }}%</span>
+                            </p>
+                            <p class="text-sm font-medium dark:text-gray-400" style="margin: 0; opacity: 0.8;">
+                                <span style="color: #6366f1;">●</span> Attempts Used: <span class="dark:text-white">{{
+                                    $attemptNumber - 1 }}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    {{-- Right Side: Status Badges --}}
+                    <div class="flex flex-col items-end gap-2">
+                        @if($quizSubmitted && $quizPassed)
+                        <span class="inline-flex items-center px-3 py-1 rounded-full font-bold uppercase tracking-wider"
+                            style="background-color: rgb(142, 244, 142); color: rgb(22, 101, 22);">
+                            ✔ Successfully Passed
+                        </span>
+                        @else
+                        <span
+                            class="inline-flex items-center px-3 py-1 rounded-full text-lg font-bold uppercase tracking-wider"
+                            style="background-color: rgb(215, 228, 255); color: rgb(27, 75, 153);">
+                            ✎ Quiz in Progress
+                        </span>
+                        @endif
+                    </div>
+                </div>
+
+                {{-- @if($showCorrectAnswers && !$quizPassed) --}}
+                <div
+                    class="mt-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800/50">
+                    <p class="text-sm text-orange-600 dark:text-orange-400 font-medium"
+                        style="margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        Correct answers are now revealed to help you improve after several attempts on your own.
+                    </p>
+                </div>
                 {{-- @endif --}}
-                <hr style="margin: 20px">
+
+                <hr style="margin-top: 20px; border: 0; border-top: 1px solid rgba(0,0,0,0.1); opacity: 0.1;"
+                    class="dark:border-gray-700">
             </div>
 
+            {{-- QUESTIONS --}}
             @foreach($quiz->questions as $question)
             <div class="space-y-3">
                 <p class="font-medium">
                     {{ $loop->iteration }}. {{ $question->text }}
                 </p>
-
                 <div class="space-y-2">
+
                     @foreach($question->answers as $answer)
-                    <label class="flex items-center gap-3 cursor-pointer">
+
+                    @php
+                    $selected = ($responses[$question->id] ?? null) == $answer->id;
+                    $isCorrect = $answer->is_correct;
+
+                    $bg = '';
+
+                    if ($quizSubmitted && $selected && $isCorrect) {
+                    $bg = 'bg-green-100 text-green-700';
+                    } elseif ($quizSubmitted && $selected && !$isCorrect) {
+                    $bg = 'bg-red-100 text-red-700';
+                    } elseif ($quizSubmitted && $showCorrectAnswers && $isCorrect) {
+                    $bg = 'bg-green-50 border border-green-400';
+                    }
+                    @endphp
+
+                    <label class="flex items-center gap-3 p-2 rounded-lg cursor-pointer {{ $bg }}">
                         <input type="radio" wire:model="responses.{{ $question->id }}" value="{{ $answer->id }}"
                             @disabled($quizSubmitted)>
                         <span>{{ $answer->text }}</span>
                     </label>
                     @endforeach
+
+                    {{-- ✅ SHOW CORRECT ANSWER ONCE --}}
+                    @if($quizSubmitted && !$quizPassed && $showCorrectAnswers)
+                    <div class="mt-2 flex items-center gap-2 text-sm" style="color:rgb(32, 168, 32) ;">
+                        <span class="text-lg">✅</span>
+                        <span>
+                            <strong>Correct answer:</strong>
+                            {{ $question->answers->firstWhere('is_correct', true)?->text }}
+                        </span>
+                    </div>
+                    @endif
                 </div>
             </div>
             @endforeach
@@ -265,17 +330,16 @@
                     Score: {{ $quizScore }}%
                 </p>
 
-                @if($quizAlreadyPassed)
+                @if($quizPassed)
                 <p class="font-medium text-green-600">
-                    ✔ Quiz passed — you may continue
+                    ✔ Quiz passed — you may proceed to the next lesson!
                 </p>
                 @else
                 <p class="font-medium text-red-600 flex items-center">
                     ✖ Quiz failed — please retry
-                    <button type="button" wire:click="resetQuiz" wire:loading.attr="disabled" style="margin-left: 20px"
-                        class="px-2 py-1 text-sm font-medium text-white bg-red-500 hover:bg-red-600 rounded-lg transition-colors">
-                        <span wire:loading.remove wire:target="resetQuiz">Retry</span>
-                        <span wire:loading wire:target="resetQuiz">Loading...</span>
+                    <button type="button" wire:click="resetQuiz"
+                        class="ml-4 px-2 py-1 mx-2 text-sm font-medium text-white bg-red-500 rounded-lg">
+                        Retry
                     </button>
                 </p>
                 @endif
@@ -299,6 +363,18 @@
                 ← Course Table of Contents
             </a>
 
+            {{-- @if($quizAlreadyPassed) --}}
+            <div style="min-width: 80px; text-align:right">
+                @if($nextLesson)
+                <a href="{{ route('learn.lesson', [$course->slug, $nextLesson->slug]) }}"
+                    class="nav-btn inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg"
+                    style="font-size:14px; font-weight:500;">
+                    <span class="btn-text">Next →</span>
+                    <span class="btn-icon">→</span>
+                </a>
+                @endif
+            </div>
+            {{-- @else
             <button wire:click="markCompleted"
                 class="inline-flex items-center px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-medium rounded-lg"
                 style="
@@ -311,6 +387,7 @@
 
                 Mark Complete →
             </button>
+            @endif --}}
         </div>
 
     </div>

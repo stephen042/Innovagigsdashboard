@@ -72,6 +72,32 @@ class DatabaseSeeder extends Seeder
                     'content_type' => 'text',
                     'order' => 1,
                     'duration_seconds' => 300,
+                    'attachments' => [
+                        'images' => [
+                            [
+                                'url' => 'https://images.unsplash.com/photo-1555066931-4365d14bab8c',
+                                'name' => 'Laravel routes code'
+                            ],
+                            [
+                                'url' => 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4',
+                                'name' => 'PHP code example'
+                            ]
+                        ],
+                        'links' => [
+                            [
+                                'url' => 'https://laravel.com/docs/routing',
+                                'title' => 'Official Routing Documentation'
+                            ],
+                            [
+                                'url' => 'https://laracasts.com',
+                                'title' => 'Laravel Video Tutorials'
+                            ],
+                            [
+                                'url' => 'https://github.com/laravel/laravel',
+                                'title' => 'Laravel GitHub Repository'
+                            ]
+                        ]
+                    ]
                 ],
                 [
                     'title' => "{$mod['title']} - Lesson 2",
@@ -80,6 +106,10 @@ class DatabaseSeeder extends Seeder
                     'content_type' => 'text',
                     'order' => 2,
                     'duration_seconds' => 400,
+                    'attachments' => [
+                        'images' => [], // Empty if no images
+                        'links' => []   // Empty if no links
+                    ]
                 ],
             ];
 

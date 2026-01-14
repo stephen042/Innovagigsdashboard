@@ -4,6 +4,7 @@ namespace App\Livewire\Users\Courses;
 
 use App\Models\Course;
 use Livewire\Component;
+use App\Models\LessonProgress;
 
 class CourseDetails extends Component
 {
