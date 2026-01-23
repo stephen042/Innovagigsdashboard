@@ -18,6 +18,7 @@ Route::view('dashboard', 'users.dashboard')
 
 Route::middleware(['auth'])->group(function () {
     Route::view('my-courses', 'users.courses.show')->name('my-courses');
+    Route::view('get-certificates', 'users.courses.get-certificate')->name('get-certificates');
     Route::view('my-course/{slug}', 'users.courses.course')->name('my-course');
     Route::view('lessons/{slug}', 'users.courses.lessons')->name('lessons');
     Route::redirect('settings', 'settings/profile');

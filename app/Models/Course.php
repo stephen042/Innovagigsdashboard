@@ -2,8 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\Creators;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Course extends Model
 {
@@ -48,5 +49,12 @@ class Course extends Model
     public function lessons()
     {
         return $this->hasManyThrough(Lesson::class, Module::class);
+    }
+    public function creator()
+    {
+        return $this->belongsTo(Creators::class, 'creator_id')->withDefault([
+            'name' => 'Guest Instructor',
+            'avatar' => null
+        ]);
     }
 }

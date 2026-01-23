@@ -28,6 +28,7 @@ return new class extends Migration
             $table->decimal('price_paid', 10, 2)->default(0.00);
 
             $table->boolean('active')->default(true);
+            $table->boolean('certificate_issued')->default(false);
             $table->timestamp('unenrolled_at')->nullable();
 
             // Cached progress for fast dashboards

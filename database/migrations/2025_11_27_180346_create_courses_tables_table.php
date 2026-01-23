@@ -14,6 +14,11 @@ return new class extends Migration
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
 
+            // Relationship to Creator
+            $table->foreignId('creator_id')
+                ->constrained('creators')
+                ->cascadeOnDelete();
+
             $table->string('name');
             $table->string('slug')->unique();
 

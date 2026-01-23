@@ -163,6 +163,7 @@ class DatabaseSeeder extends Seeder
             'purchased_at' => now(),
             'price_paid' => $course->price,
             'active' => true,
+            'certificate_issued' => false,
         ]);
 
         // -------------------------

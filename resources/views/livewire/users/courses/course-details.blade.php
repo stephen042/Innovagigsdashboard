@@ -3,92 +3,115 @@
     <!-- Main Learning Area -->
     <div class="lg:col-span-3">
 
-        <div class="lesson-panel border border-gray-200 dark:border-zinc-700">
+        <div class="lesson-panel"
+            style="border: 1px solid rgba(128,128,128,0.2); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s ease;">
 
-            {{-- HERO --}}
-            <div class="course-hero relative">
+            {{-- HERO SECTION --}}
+            <div style="position: relative; height: 320px; width: 100%; overflow: hidden;">
                 <img src="{{ $course->thumbnail ?? 'https://picsum.photos/800/400' }}" alt="{{ $course->name }}"
-                    class="w-full h-64 object-cover rounded-t-lg">
+                    style="width: 100%; height: 100%; object-fit: cover;">
 
-                <div class="absolute inset-0 bg-black/50 flex items-center px-6">
-                    <h1 class="text-white font-bold" style="font-size: 30px;">
-                        {{ $course->name }}
-                        <span class="text-sm opacity-80 ml-2">v{{ $course->version }}</span>
-                    </h1>
+                {{-- Glassmorphism Overlay --}}
+                <div
+                    style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.2), rgba(0,0,0,0.8)); display: flex; align-items: flex-end; padding: 40px;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 8px;">
+                            <span
+                                style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); color: white; padding: 4px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.3);">
+                                v{{ $course->version }}
+                            </span>
+                            <span
+                                style="background: #2563eb; color: white; padding: 4px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; text-transform: uppercase;">
+                                {{ $lesson->meta['level'] ?? 'Beginner' }}
+                            </span>
+                        </div>
+                        <h1
+                            style="color: white; font-weight: 800; font-size: 36px; letter-spacing: -0.02em; margin: 0;">
+                            {{ $course->name }}
+                        </h1>
+                    </div>
                 </div>
             </div>
 
-            <div class="p-6 md:p-8">
+            {{-- CONTENT BODY --}}
+            <div style="padding: 40px;">
 
-                <h2
-                    class="text-2xl font-bold text-gray-900 dark:text-white mb-4 border-b-4 border-blue-500 inline-block">
-                    Pro Tip
-                </h2>
-
-                <div class="space-y-4 text-gray-700 dark:text-gray-300 mb-8">
-
-                    <p class="leading-relaxed text-lg">
-                        Don't worry if concepts feel challenging
-                        at first, feel free to go through the course as many times as you need. Our beginner-friendly
-                        approach is designed for you to learn at your own pace and revisit lessons anytime!
+                {{-- PRO TIP SECTION --}}
+                <div style="margin-bottom: 40px;">
+                    <h2
+                        style="font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: #2563eb; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                        <span style="width: 20px; height: 2px; background: #2563eb;"></span> Pro Tip
+                    </h2>
+                    <p style="font-size: 18px; line-height: 1.7; opacity: 0.8; margin-bottom: 24px;">
+                        Don't worry if concepts feel challenging at first. Our beginner-friendly approach is designed
+                        for you to learn at your own pace—feel free to revisit lessons as many times as you need!
                     </p>
 
-                    <ol
-                        class="bg-blue-50 dark:bg-blue-900/20 border-l-4 border-blue-500 p-4 my-6 rounded list-decimal list-inside space-y-2">
-                        <li class="font-semibold text-blue-900 dark:text-blue-300">
-                            Important: Take your time with each LESSONS. This is a marathon, not a sprint.
-                        </li>
-                        <li class="text-sm text-blue-800 dark:text-blue-200">
-                            Complete all lessons and practice the quizzes to get the most value from this course.
-                        </li>
-                    </ol>
+                    {{-- Strategy Card --}}
                     <div
-                        class="mt-4 p-3 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-800/50">
-                        <p class="text-xl text-orange-600 dark:text-orange-400 font-medium"
-                            style="margin: 0; display: flex; align-items: center; gap: 8px;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="12" y1="16" x2="12" y2="12"></line>
-                                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                            </svg>
-                            Failure to attempt and pass lesson quizzes may result in restricted access to course
-                            completion
-                            certificates.
-                            <br>
-                            But lesson flow won't be blocked, you can still proceed to next lessons and come back to
-                            take quizzes when you feel confident.
+                        style="background: rgba(37, 99, 235, 0.05); border-left: 4px solid #2563eb; padding: 24px; border-radius: 12px; margin: 24px 0;">
+                        <ul
+                            style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px;">
+                            <li style="display: flex; gap: 12px; font-size: 15px; font-weight: 600;">
+                                <span style="color: #2563eb;">01.</span>
+                                <span>Important: Take your time with each lesson. This is a marathon, not a
+                                    sprint.</span>
+                            </li>
+                            <li style="display: flex; gap: 12px; font-size: 15px; opacity: 0.8;">
+                                <span style="color: #2563eb;">02.</span>
+                                <span>Complete all lessons and practice the quizzes to maximize your learning
+                                    value.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                {{-- WARNING/NOTIFICATION SECTION --}}
+                <div
+                    style="background: rgba(249, 115, 22, 0.08); border: 1px solid rgba(249, 115, 22, 0.2); padding: 20px; border-radius: 16px; margin-bottom: 40px; display: flex; gap: 16px;">
+                    <div style="color: #f97316; flex-shrink: 0;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <p style="margin: 0; font-size: 14px; font-weight: 600; color: #ea580c; line-height: 1.5;">
+                            Note: Quizzes are required for certificates.
+                        </p>
+                        <p style="margin: 4px 0 0 0; font-size: 13px; opacity: 0.7; line-height: 1.5;">
+                            Failure to attempt quizzes may restrict certificate access. However, your learning flow is
+                            not blocked—you can proceed and return to quizzes later.
                         </p>
                     </div>
-                    <hr>
-                    {{-- <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 border-b-4 inline-block">
-                        Course Description</h3> --}}
-                    <h3 class="text-2xl font-bold" style="font-size: 20px;">
-                        {{ $course->name }}
-                        <span class="text-sm opacity-80 ml-2">v{{ $course->version }}</span>
-                        -
-                        <span class="text-lg ml-2">
-                            {{ $lesson->meta['level'] ?? 'Beginner' }}
-                        </span>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid rgba(128,128,128,0.15); margin: 40px 0;">
+
+                {{-- DESCRIPTION SECTION --}}
+                <div style="margin-bottom: 40px;">
+                    <h3 style="font-size: 22px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.01em;">
+                        Course Overview
                     </h3>
-                    <p class="leading-relaxed px-3" style="font-size: 16px">
+                    <p style="font-size: 16px; line-height: 1.8; opacity: 0.75; padding-left: 4px;">
                         {{ $course->description }}
                     </p>
                 </div>
 
-                {{-- Start Learning --}}
+                {{-- ACTION BUTTON --}}
                 @php
-                $firstLesson = optional(
-                optional($course->modules->first())->lessons->first()
-                );
+                $firstLesson = optional(optional($course->modules->first())->lessons->first());
                 @endphp
 
                 @if($firstLesson)
-                <div class="lesson-nav pt-6">
+                <div style="padding-top: 20px;">
                     <a href="{{ route('learn.lesson', [$course->slug, $firstLesson->slug]) }}"
-                        class="inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg">
-                        Start Learning →
+                        style="display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 16px; font-size: 16px; font-weight: 700; transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);"
+                        onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 15px 30px rgba(37, 99, 235, 0.3)'; this.style.background='#1d4ed8';"
+                        onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 20px rgba(37, 99, 235, 0.2)'; this.style.background='#2563eb';">
+                        Start Learning Now <span style="margin-left: 10px;">→</span>
                     </a>
                 </div>
                 @endif

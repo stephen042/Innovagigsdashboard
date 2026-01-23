@@ -24,13 +24,7 @@
             font-size: 14px;
         }
 
-        .quiz-container {
-            max-width: 100%;
-            max-height: 80vh;
-            overflow-y: auto;
-            overflow-x: hidden;
-            /* margin: 0 auto; */
-        }
+
 
         /* Mobile Styles (Screens smaller than 640px) */
         @media screen and (max-width: 640px) {
@@ -72,146 +66,149 @@
                 -webkit-box-orient: vertical;
                 overflow: hidden;
             }
-
-            .quiz-container {
-                max-width: 100%;
-                max-height: 60vh;
-                overflow-y: auto;
-                overflow-x: hidden;
-                /* margin: 0 auto; */
-            }
         }
     </style>
     {{-- MAIN LEARNING AREA --}}
     <div class="lg:col-span-3 space-y-6">
-        {{-- TOP NAV BAR --}}
-        <div
-            class="nav-bar flex items-center justify-between border rounded-xl bg-white/80 sticky top-4 z-50 shadow-sm">
-            <div style="min-width: 80px">
-                @if($previousLesson)
-                <a href="{{ route('learn.lesson', [$course->slug, $previousLesson->slug]) }}"
-                    class="nav-btn inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg"
-                    style="font-size: 14px; font-weight: 500;">
-                    <span class="btn-text">← Previous</span>
-                    <span class="btn-icon">←</span>
-                </a>
-                @endif
-            </div>
+        {{-- 1. PREMIUM NAV BAR --}}
+        <div class="nav-bar-container" style="padding: 0.5rem 1rem; margin-bottom: 2rem;">
 
-            <div style="text-align:center">
-                <div style="font-size:15px; opacity:.7;">
-                    {{ $course->name }}
-                </div>
-                <div style="font-size:12px; font-weight:600;">
-                    {{ $lesson->module->title }}
-                </div>
-            </div>
+            {{-- Tailwind handles the BG and Blur here --}}
+            <div class="bg-white dark:bg-zinc-800 bg-opacity-40 backdrop-filter backdrop-blur-xl"
+                style="border: 1px solid rgba(128,128,128,0.2); border-radius: 20px; display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);">
 
-            <div style="min-width: 80px; text-align:right">
-                @if($nextLesson)
-                <a href="{{ route('learn.lesson', [$course->slug, $nextLesson->slug]) }}"
-                    class="nav-btn inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg"
-                    style="font-size:14px; font-weight:500;">
-                    <span class="btn-text">Next →</span>
-                    <span class="btn-icon">→</span>
-                </a>
-                @endif
+                {{-- Previous Button --}}
+                <div style="flex: 1; display: flex; justify-content: flex-start;">
+                    @if($previousLesson)
+                    <a href="{{ route('learn.lesson', [$course->slug, $previousLesson->slug]) }}"
+                        style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 12px; font-size: 13px; font-weight: 700; transition: all 0.2s ease;"
+                        onmouseover="this.style.background='#1d4ed8'; this.style.transform='translateX(-3px)';"
+                        onmouseout="this.style.background='#2563eb'; this.style.transform='translateX(0)';">
+                        <span class="desktop-text">← Previous</span>
+                        <span class="mobile-icon" style="display:none;">←</span>
+                    </a>
+                    @endif
+                </div>
+
+                {{-- Center Info: Breadcrumbs --}}
+                <div style="flex: 2; text-align: center; padding: 0 10px;">
+                    <div class="text-gray-900 dark:text-white"
+                        style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; opacity: 0.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{ $course->name }}
+                    </div>
+                    <div class="text-gray-900 dark:text-white"
+                        style="font-size: 14px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        {{ $lesson->module->title }}
+                    </div>
+                </div>
+
+                {{-- Next Button --}}
+                <div style="flex: 1; display: flex; justify-content: flex-end;">
+                    @if($nextLesson)
+                    <a href="{{ route('learn.lesson', [$course->slug, $nextLesson->slug]) }}"
+                        style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 12px; font-size: 13px; font-weight: 700; transition: all 0.2s ease;"
+                        onmouseover="this.style.background='#1d4ed8'; this.style.transform='translateX(3px)';"
+                        onmouseout="this.style.background='#2563eb'; this.style.transform='translateX(0)';">
+                        <span class="desktop-text">Next →</span>
+                        <span class="mobile-icon" style="display:none;">→</span>
+                    </a>
+                    @endif
+                </div>
             </div>
         </div>
-        {{-- CONTENT PANEL --}}
-        <div class="space-y-6">
 
-            {{-- VIDEO PLAYER --}}
+        <style>
+            /* Responsive text for buttons */
+            @media (max-width: 640px) {
+                .desktop-text {
+                    display: none !important;
+                }
+
+                .mobile-icon {
+                    display: inline !important;
+                    font-size: 18px;
+                }
+            }
+        </style>
+
+        {{-- 2. CINEMATIC VIDEO SECTION --}}
+        <div style="width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 1rem;">
             @if($lesson->content_type === 'video')
-            <div class="video-container">
+            <div class="video-wrapper"
+                style="position: relative; padding-top: 56.25%; background: #000; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid rgba(128,128,128,0.1);">
                 @if($lesson->video_type === 'youtube' || $lesson->video_type === 'vimeo')
-                {!! $lesson->video_source !!} {{-- Full iframe --}}
+                <div class="iframe-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                    {!! $lesson->video_source !!}
+                </div>
                 @elseif($lesson->video_type === 'file')
-                <video playsinline controls preload="metadata">
+                <video playsinline controls preload="metadata"
+                    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: contain;">
                     <source src="{{ $lesson->video_source }}" type="video/mp4">
-                    Your browser does not support the video tag.
                 </video>
                 @endif
             </div>
-
-            <style>
-                /* Container to maintain 16:9 ratio */
-                .video-container {
-                    position: relative;
-                    width: 100%;
-                    padding-top: 56.25%;
-                    /* 16:9 */
-                    overflow: hidden;
-                    border-radius: 1rem;
-                    background: #000;
-                }
-
-                /* Iframe and video fill container */
-                .video-container iframe,
-                .video-container video {
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    /* Ensures file video scales nicely */
-                    border: 0;
-                }
-
-                /* Media queries for larger screens */
-                @media (min-width: 1024px) {
-                    .video-container {
-                        max-width: 900px;
-                        /* Max width on laptop/desktop */
-                        margin: 0 auto;
-                        /* Center it */
-                    }
-                }
-
-                /* Optional: smaller padding-top for smaller screens */
-                @media (max-width: 640px) {
-                    .video-container {
-                        padding-top: 56.25%;
-                        /* Keep 16:9 for mobile */
-                    }
-                }
-            </style>
             @endif
-
         </div>
+
+        <style>
+            /* Ensure iframe covers the container */
+            .iframe-container iframe {
+                width: 100% !important;
+                height: 100% !important;
+                border: none !important;
+            }
+
+
+
+            /* Responsive text for buttons */
+            @media (max-width: 640px) {
+                .desktop-text {
+                    display: none !important;
+                }
+
+                .mobile-icon {
+                    display: inline !important;
+                    font-size: 18px;
+                }
+
+                .nav-bar-container {
+                    top: 0.5rem;
+                }
+            }
+        </style>
 
 
         {{-- LESSON DETAILS --}}
-        <div class=" rounded-xl overflow-hidden" style="box-shadow: 0 10px 25px rgba(0,0,0,.06);">
+        <div
+            style="border: 1px solid rgba(128,128,128,0.2); border-radius: 24px; overflow: hidden; background: transparent;margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
 
-            <div style="padding: 28px 12px;">
-                <h1 style="font-size:24px;font-weight:600;margin-bottom:16px;">
+            {{-- LESSON CONTENT --}}
+            <div style="padding: 40px 24px;">
+                <h1 class="text-gray-900 dark:text-white"
+                    style="font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 24px;">
                     {{ $lesson->title }}
                 </h1>
 
                 {{-- CONTENT BLOCKS --}}
                 @if(is_array($lesson->content))
-                <div style="display:flex;flex-direction:column;gap:20px;">
+                <div style="display: flex; flex-direction: column; gap: 32px;">
                     @foreach($lesson->content as $block)
-                    @includeIf(
-                    'users.lessons.blocks.' . $block['type'],
-                    ['data' => $block['data']]
-                    )
+                    @includeIf('users.lessons.blocks.' . $block['type'], ['data' => $block['data']])
                     @endforeach
                 </div>
                 @endif
 
-            </div>
-            <div class=" rounded-xl" style="box-shadow: 0 10px 25px rgba(0,0,0,.06);">
-                {{-- FILE ATTACHMENTS --}}
+                {{-- FILE ATTACHMENTS SECTION --}}
                 @if(!empty($lesson->attachments))
-                @include('users.lessons.blocks.file', ['data' => $lesson->attachments])
+                <div style="margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(128,128,128,0.15);">
+                    @include('users.lessons.blocks.file', ['data' => $lesson->attachments])
+                </div>
                 @endif
             </div>
         </div>
 
         <br>
+
 
         {{-- QUIZ --}}
         @if($quiz)
@@ -284,28 +281,46 @@
                     {{ $loop->iteration }}. {{ $question->text }}
                 </p>
                 <div class="space-y-2">
-
                     @foreach($question->answers as $answer)
-
                     @php
                     $selected = ($responses[$question->id] ?? null) == $answer->id;
                     $isCorrect = $answer->is_correct;
 
-                    $bg = '';
+                    // Default Neutral Style
+                    $innerStyle = "border: 1px solid rgba(128,128,128,0.2); background: transparent; color: inherit;";
 
-                    if ($quizSubmitted && $selected && $isCorrect) {
-                    $bg = 'bg-green-100 text-green-700';
-                    } elseif ($quizSubmitted && $selected && !$isCorrect) {
-                    $bg = 'bg-red-100 text-red-700';
-                    } elseif ($quizSubmitted && $showCorrectAnswers && $isCorrect) {
-                    $bg = 'bg-green-50 border border-green-400';
+                    if ($quizSubmitted) {
+                    if ($selected && $isCorrect) {
+                    // Correct Selection
+                    $innerStyle = "border: 1px solid #16a34a; background: #f0fdf4; color: #16a34a; font-weight: 600;";
+                    } elseif ($selected && !$isCorrect) {
+                    // Wrong Selection
+                    $innerStyle = "border: 1px solid #dc2626; background: #fef2f2; color: #dc2626; font-weight: 600;";
+                    } elseif ($showCorrectAnswers && $isCorrect) {
+                    // Reveal Correct Answer (if user missed it)
+                    $innerStyle = "border: 1px dashed #16a34a; background: #f0fdf4; color: #16a34a;";
+                    }
+                    } elseif ($selected) {
+                    // Active selection before submission
+                    $innerStyle = "border: 2px solid #2563eb; background: rgba(37, 99, 235, 0.05); color: #2563eb;
+                    font-weight: 600;";
                     }
                     @endphp
 
-                    <label class="flex items-center gap-3 p-2 rounded-lg cursor-pointer {{ $bg }}">
+                    <label class="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all"
+                        style="{{ $innerStyle }} margin-bottom: 8px;">
+
                         <input type="radio" wire:model="responses.{{ $question->id }}" value="{{ $answer->id }}"
-                            @disabled($quizSubmitted)>
-                        <span>{{ $answer->text }}</span>
+                            @disabled($quizSubmitted) style="cursor: pointer; width: 18px; height: 18px;">
+
+                        <span style="font-size: 15px;">{{ $answer->text }}</span>
+
+                        {{-- Optional Status Icon --}}
+                        @if($quizSubmitted && $selected)
+                        <span style="margin-left: auto; font-size: 14px;">
+                            {{ $isCorrect ? '✅' : '❌' }}
+                        </span>
+                        @endif
                     </label>
                     @endforeach
 
@@ -355,40 +370,64 @@
         @endif
 
 
-        {{-- ACTIONS --}}
-        <div class="flex items-center justify-between" style="
-                padding: 10px 2px;
-            ">
-            <a href="{{ route('my-course', $course->slug) }}" style="font-size:14px; font-weight:500;">
-                ← Course Table of Contents
+        {{-- LESSON FOOTER ACTIONS --}}
+        <div class="lesson-actions-bar"
+            style="margin-top: 60px; padding: 30px 0; border-top: 1px solid rgba(128,128,128,0.15); display: flex; align-items: center; justify-content: space-between; gap: 20px;">
+
+            {{-- Left Side: Back to Curriculum --}}
+            <a href="{{ route('my-course', $course->slug) }}" class="group"
+                style="display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(128,128,128,0.2); text-decoration: none; color: inherit; transition: all 0.3s ease;"
+                onmouseover="this.style.background='rgba(128,128,128,0.05)'; this.style.borderColor='rgba(128,128,128,0.4)';"
+                onmouseout="this.style.background='transparent'; this.style.borderColor='rgba(128,128,128,0.2)';">
+                <span
+                    style="display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: rgba(128,128,128,0.1); font-size: 14px;">
+                    ☰
+                </span>
+                <span class="text-gray-900 dark:text-white"
+                    style="font-size: 14px; font-weight: 600; letter-spacing: -0.01em;">
+                    Back to Table of Contents
+                </span>
             </a>
 
-            {{-- @if($quizAlreadyPassed) --}}
-            <div style="min-width: 80px; text-align:right">
+            {{-- Right Side: Navigation / Completion --}}
+            <div style="display: flex; align-items: center; gap: 12px;">
+
+                {{-- Logic for Next Lesson --}}
                 @if($nextLesson)
                 <a href="{{ route('learn.lesson', [$course->slug, $nextLesson->slug]) }}"
-                    class="nav-btn inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg"
-                    style="font-size:14px; font-weight:500;">
-                    <span class="btn-text">Next →</span>
-                    <span class="btn-icon">→</span>
+                    style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: #2563eb; color: #ffffff; text-decoration: none; border-radius: 16px; font-size: 15px; font-weight: 700; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);"
+                    onmouseover="this.style.transform='translateY(-3px)'; this.style.filter='brightness(1.1)';"
+                    onmouseout="this.style.transform='translateY(0)'; this.style.filter='brightness(1)';">
+                    Next Lesson <span style="font-size: 18px;">→</span>
                 </a>
+                @else
+                {{-- This appears only at the very end of the course --}}
+                <button wire:click="markCompleted"
+                    style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: linear-gradient(135deg, #7c3aed, #2563eb); color: #ffffff; border: none; border-radius: 16px; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);"
+                    onmouseover="this.style.transform='translateY(-3px) scale(1.02)'; this.style.filter='brightness(1.1)';"
+                    onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.filter='brightness(1)';">
+                    ✨ Finish Course
+                </button>
                 @endif
             </div>
-            {{-- @else
-            <button wire:click="markCompleted"
-                class="inline-flex items-center px-6 py-3 bg-purple-500 hover:bg-purple-600 text-white font-medium rounded-lg"
-                style="
-                    padding: 8px 12px;
-                    border-radius: 10px;
-                    font-weight: 600;
-                    transition: transform .15s ease;
-                " onmouseover="this.style.transform='translateY(-1px)'"
-                onmouseout="this.style.transform='translateY(0)'">
-
-                Mark Complete →
-            </button>
-            @endif --}}
         </div>
+
+        {{-- Responsive Mobile Adjustment --}}
+        <style>
+            @media (max-width: 640px) {
+                .lesson-actions-bar {
+                    flex-direction: column-reverse;
+                    align-items: stretch;
+                    text-align: center;
+                }
+
+                .lesson-actions-bar a,
+                .lesson-actions-bar button {
+                    width: 100%;
+                    justify-content: center;
+                }
+            }
+        </style>
 
     </div>
 

@@ -1,28 +1,37 @@
 <x-layouts.app :title="__('My Courses')">
     <style>
-        /* Courses grid */
+        /* Base Grid Styles */
         .courses-grid {
             display: grid;
             gap: 1.5rem;
-            justify-content: space-around;
+            /* Adjust gap as needed */
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
         }
 
-        /* Responsive columns */
+        /* 1. Large Screens (Desktops) */
         @media (min-width: 1280px) {
             .courses-grid {
+                /* This allows the grid to expand 20% further than a standard 1280px container */
+                max-width: 1536px;
                 grid-template-columns: repeat(5, minmax(0, 1fr));
             }
         }
 
+        /* 2. Medium Screens (Tablets/Small Laptops) */
         @media (min-width: 768px) and (max-width: 1279px) {
             .courses-grid {
+                max-width: 100%;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
             }
         }
 
+        /* 3. Mobile Screens */
         @media (max-width: 767px) {
             .courses-grid {
                 grid-template-columns: 1fr;
+                padding: 0 20px;
             }
         }
 

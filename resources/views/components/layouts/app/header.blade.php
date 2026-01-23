@@ -9,7 +9,7 @@
     <flux:header container class="bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-700">
         <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
 
-        <flux:brand href="{{ route('dashboard') }}" logo="{{ asset('assets/logos/favicon.png') }}"
+        <flux:brand href="{{ route('home') }}" logo="{{ asset('assets/logos/favicon.png') }}"
             name="{{ ENV('APP_NAME') }}" />
 
         <flux:navbar class="-mb-px max-lg:hidden">
@@ -17,14 +17,14 @@
                 Home
             </flux:navbar.item>
             {{-- "HELP ?" // it contains all our socail links and FAQ --}}
-            <flux:navbar.item icon="document-text" href="{{ route('my-courses') }}"
+            <flux:navbar.item icon="calendar" href="{{ route('my-courses') }}"
                 :current="request()->routeIs('my-courses')">My Courses</flux:navbar.item>
-            <flux:navbar.item icon="calendar" href="#">Transactions</flux:navbar.item>
+            <flux:navbar.item icon="document-text" href="{{ route('get-certificates') }}" :current="request()->routeIs('get-certificates')">Get Certificates</flux:navbar.item>
 
             <flux:separator vertical variant="subtle" class="my-2" />
 
             <flux:dropdown class="max-lg:hidden">
-                <flux:navbar.item icon:trailing="chevron-down">Our Courses</flux:navbar.item>
+                <flux:navbar.item icon:trailing="chevron-down">Get A New Course</flux:navbar.item>
                 @php
                 $courses = \App\Models\Course::limit(5)->get();
                 @endphp
@@ -77,7 +77,7 @@
     <flux:sidebar sticky collapsible="mobile"
         class="lg:hidden bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-700">
         <flux:sidebar.header>
-            <flux:sidebar.brand href="{{ route('dashboard') }}" logo="{{ asset('assets/logos/favicon.png') }}"
+            <flux:sidebar.brand href="{{ route('home') }}" logo="{{ asset('assets/logos/favicon.png') }}"
                 logo:dark="{{ asset('assets/logos/favicon.png') }}" name="{{ env('APP_NAME') }}" />
 
             <flux:sidebar.collapse
@@ -87,13 +87,13 @@
         <flux:sidebar.nav>
             <flux:sidebar.item icon="home" href="{{ route('dashboard') }}" :current="request()->routeIs('dashboard')">
                 Home</flux:sidebar.item>
-            <flux:sidebar.item icon="document-text" href="{{ route('my-courses') }}"
+            <flux:sidebar.item icon="calendar" href="{{ route('my-courses') }}"
                 :current="request()->routeIs('my-courses')">My Courses</flux:sidebar.item>
-            <flux:sidebar.item icon="calendar" href="#">Transactions</flux:sidebar.item>
+            <flux:sidebar.item icon="document-text" href="{{ route('get-certificates') }}" :current="request()->routeIs('get-certificates')">Get Certificates</flux:sidebar.item>
 
             <flux:sidebar.group expandable heading="Favorites" class="grid">
                 @php
-                $courses = \App\Models\Course::limit(5)->get();
+                $courses = \App\Models\Course::limit(3)->get();
                 @endphp
                 @foreach ($courses as $course)
                 <flux:sidebar.item href="{{ route('my-course', $course->slug) }}">{{ $course->name }}

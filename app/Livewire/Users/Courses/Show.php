@@ -19,22 +19,29 @@ class Show extends Component
     {
         $user = Auth::user();
 
-        // Fetch last 10 enrolled courses with progress
-        $this->courses = Enrollment::with('course')
+        // Fetch last 10 enrolled courses with progress and creator details
+        $this->courses = Enrollment::with('course.creator') // Eager load the nested relationship
             ->where('user_id', $user->id)
             ->latest()
             ->take(10)
             ->get()
             ->map(function ($enrollment) {
+                $course = $enrollment->course;
+                $creator = $course->creator; // Access the creator model through the course
+
                 return [
-                    'id' => $enrollment->course->id,
-                    'title' => $enrollment->course->name,
-                    'slug' => $enrollment->course->slug,
-                    'description' => $enrollment->course->description,
-                    'thumbnail' => $enrollment->course->thumbnail,
-                    'category' => $enrollment->course->meta['category'] ?? 'General',
-                    'version' => $enrollment->course->version ?? '1.0',
+                    'id' => $course->id,
+                    'name' => $course->name,
+                    'slug' => $course->slug,
+                    'price' => $enrollment->price_paid,
+                    'description' => $course->description,
+                    'thumbnail' => $course->thumbnail,
+                    'version' => $course->version ?? '1.0',
                     'progress' => $enrollment->progress_percent ?? 0,
+
+                    // NEW: Creator Details
+                    'creator_name' => $creator->name ?? 'Guest Instructor',
+                    'creator_avatar' => $creator->avatar ?? null,
                 ];
             })
             ->toArray();
