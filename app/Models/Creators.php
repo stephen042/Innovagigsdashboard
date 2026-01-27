@@ -10,8 +10,8 @@ class creators extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'email',
+        'user_id',
+        'phone',
         'bio',
         'balance',
         'avatar',

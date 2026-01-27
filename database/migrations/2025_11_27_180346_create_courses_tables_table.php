@@ -14,9 +14,18 @@ return new class extends Migration
         Schema::create('courses', function (Blueprint $table) {
             $table->id();
 
-            // Relationship to Creator
+            // Creator (Instructor)
             $table->foreignId('creator_id')
                 ->constrained('creators')
+                ->cascadeOnDelete();
+
+            // Career & Skill
+            $table->foreignId('career_id')
+                ->constrained('careers')
+                ->cascadeOnDelete();
+
+            $table->foreignId('skill_id')
+                ->constrained('skills')
                 ->cascadeOnDelete();
 
             $table->string('name');

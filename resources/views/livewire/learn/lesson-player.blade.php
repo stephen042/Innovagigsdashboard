@@ -1,4 +1,4 @@
-<div class="">
+<div class="" wire:key="lesson-player-{{ $lesson->id }}">
 
     <style>
         .nav-bar {
@@ -180,7 +180,7 @@
 
         {{-- LESSON DETAILS --}}
         <div
-            style="border: 1px solid rgba(128,128,128,0.2); border-radius: 24px; overflow: hidden; background: transparent;margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+            style="border: 1px solid rgba(128,128,128,0.2); border-radius: 24px; overflow: hidden; background: transparent;margin-top: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.05);" wire:ignore>
 
             {{-- LESSON CONTENT --}}
             <div style="padding: 40px 24px;">
@@ -311,7 +311,7 @@
                         style="{{ $innerStyle }} margin-bottom: 8px;">
 
                         <input type="radio" wire:model="responses.{{ $question->id }}" value="{{ $answer->id }}"
-                            @disabled($quizSubmitted) style="cursor: pointer; width: 18px; height: 18px;">
+                            @disabled($quizSubmitted) style="cursor: pointer; width: 18px; height: 18px;" required>
 
                         <span style="font-size: 15px;">{{ $answer->text }}</span>
 
